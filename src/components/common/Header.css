@@ -1,0 +1,124 @@
+/* ===== Header / Nav ===== */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header__left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header__logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+
+.header__brand {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: var(--color-dark);
+}
+
+/* ===== Navigation ===== */
+.header__nav {
+  display: flex;
+  gap: 6px;
+}
+
+.header__nav-link {
+  padding: 6px 16px;
+  border-radius: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-medium);
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+  background: transparent;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.header__nav-link:hover {
+  background: var(--color-light-gray);
+  color: var(--color-dark);
+}
+
+.header__nav-link--active {
+  background: var(--color-light-pink);
+  color: var(--color-dark);
+}
+
+.header__nav-link--active:hover {
+  background: var(--color-light-pink);
+  color: var(--color-dark);
+}
+
+/* ===== Right Side ===== */
+.header__right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header__user {
+  font-size: 12px;
+  font-weight: 700;
+  color: white;
+  background: var(--color-primary);
+  padding: 4px 14px;
+  border-radius: var(--radius-badge);
+}
+
+.header__logout {
+  padding: 4px 14px;
+  border-radius: var(--radius-btn);
+  font-size: 12px;
+  color: var(--color-medium);
+  border: none;
+  background: transparent;
+  transition: all 0.2s ease;
+}
+
+.header__logout:hover {
+  color: var(--color-error);
+}
+
+/* ===== Responsive ===== */
+@media (min-width: 768px) {
+  .header {
+    padding: 10px 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .header {
+    padding: 10px 32px;
+  }
+}
+
+@media (max-width: 576px) {
+  .header {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 16px;
+  }
+  .header__nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+  .header__brand {
+    font-size: 1rem;
+  }
+}

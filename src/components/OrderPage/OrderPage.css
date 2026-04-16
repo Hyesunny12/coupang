@@ -1,0 +1,337 @@
+/* ===== Order Page ===== */
+.order-page {
+  min-height: 100vh;
+  background: var(--color-bg);
+  padding-bottom: 80px;
+}
+
+.order-page__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+
+.order-page__title {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  font-weight: 900;
+  margin-bottom: 24px;
+  text-align: center;
+  color: var(--color-dark);
+  text-transform: uppercase;
+}
+
+/* ===== Budget Summary ===== */
+.order-budget {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+
+.order-budget__card {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 0;
+  padding: 24px 28px;
+  box-shadow: none;
+  text-align: center;
+  min-width: 140px;
+  transition: transform 0.2s ease;
+}
+
+.order-budget__card:hover {
+  transform: scale(1.05);
+}
+
+.order-budget__label {
+  font-size: 11px;
+  color: var(--color-medium);
+  margin-bottom: 4px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.order-budget__value {
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--color-dark);
+}
+
+.order-budget__value--over {
+  color: var(--color-error);
+}
+
+.order-budget__value--ok {
+  color: #2E7D32;
+}
+
+/* ===== Status Badge ===== */
+.order-status-badge {
+  display: inline-block;
+  padding: 6px 20px;
+  border-radius: var(--radius-badge);
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 24px;
+  text-transform: uppercase;
+}
+
+.order-status-badge--open {
+  background: #D1FAE5;
+  color: #065F46;
+}
+
+.order-status-badge--closed {
+  background: var(--color-yellow);
+  color: #92400E;
+}
+
+.order-status-badge--ordered {
+  background: var(--color-light-pink);
+  color: var(--color-dark);
+}
+
+/* ===== Section ===== */
+.order-section {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 0;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: none;
+}
+
+.order-section__title {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 900;
+  margin-bottom: 16px;
+  color: var(--color-dark);
+  text-transform: uppercase;
+}
+
+/* ===== Item Table ===== */
+.order-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--color-border);
+}
+
+.order-table th {
+  text-align: left;
+  font-size: 12px;
+  color: var(--color-dark);
+  padding: 16px 24px;
+  background: var(--color-light-pink);
+  border-bottom: 1px solid var(--color-border);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.order-table td {
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+.order-table tr:last-child td {
+  border-bottom: none;
+}
+
+.order-table tr:hover td {
+  background: #F9FAFB;
+}
+
+.order-table__img {
+  width: 44px;
+  height: 44px;
+  border-radius: 0;
+  object-fit: cover;
+  background: var(--color-light-gray);
+}
+
+.order-table__name {
+  font-weight: 600;
+  max-width: 220px;
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--color-dark);
+}
+
+.order-table__price {
+  font-weight: 700;
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+.order-table__registerer {
+  display: inline-block;
+  padding: 2px 10px;
+  background: var(--color-light-pink);
+  color: var(--color-dark);
+  border-radius: var(--radius-badge);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.order-table__link {
+  color: var(--color-primary);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+.order-table__link:hover {
+  text-decoration: underline;
+}
+
+/* ===== Promote Button ===== */
+.order-promote-btn {
+  padding: 6px 16px;
+  border: none;
+  border-radius: var(--radius-btn);
+  background: var(--color-primary);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+.order-promote-btn:hover {
+  background: #E55AA0;
+  transform: scale(1.05);
+}
+
+/* ===== Complete Button ===== */
+.order-complete-btn {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: var(--radius-btn);
+  background: var(--color-primary);
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 8px;
+  text-transform: uppercase;
+}
+
+.order-complete-btn:hover {
+  background: #E55AA0;
+  transform: scale(1.05);
+}
+
+.order-complete-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ===== Completed Banner ===== */
+.order-completed-banner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 40px 20px;
+  animation: banner-in 0.5s ease;
+}
+
+@keyframes banner-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.order-completed-banner__img {
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
+}
+
+.order-completed-banner__text {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  color: var(--color-primary);
+  font-weight: 900;
+}
+
+/* ===== Toast ===== */
+.order-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 28px;
+  border-radius: var(--radius-btn);
+  font-size: 14px;
+  font-weight: 500;
+  z-index: 999;
+  animation: toast-in 0.3s ease;
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateX(-50%) translateY(10px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+.order-toast--error {
+  background: var(--color-error);
+  color: white;
+}
+
+.order-toast--success {
+  background: var(--color-success);
+  color: white;
+}
+
+/* ===== Responsive ===== */
+@media (min-width: 768px) {
+  .order-page__inner {
+    padding: 32px 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .order-page__inner {
+    padding: 32px 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  .order-page__inner {
+    padding: 24px 16px;
+  }
+  .order-table {
+    font-size: 12px;
+  }
+  .order-table th,
+  .order-table td {
+    padding: 6px;
+  }
+  .order-table__img {
+    width: 36px;
+    height: 36px;
+  }
+  .order-table__name {
+    max-width: 120px;
+  }
+  .order-budget__card {
+    min-width: 100px;
+    padding: 12px 16px;
+  }
+  .order-budget__value {
+    font-size: 18px;
+  }
+}
