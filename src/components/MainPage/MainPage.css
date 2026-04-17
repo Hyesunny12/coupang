@@ -5,21 +5,25 @@
   padding-bottom: 60px;
 }
 
+/* ===== Budget Sticky Wrapper ===== */
+.budget-sticky-wrap {
+  position: sticky;
+  top: 57px;
+  z-index: 90;
+  max-width: calc(1200px - 48px);
+  margin: 60px auto 0;
+}
+
 /* ===== Budget Bar ===== */
 .budget-bar {
-  position: sticky;
-  top: 57px; /* below header */
-  z-index: 90;
   background: var(--color-card);
   border: 1px solid var(--color-border);
-  border-radius: 0;
+  border-bottom: none;
   padding: 12px 24px;
   display: flex;
   align-items: center;
   gap: 24px;
   flex-wrap: wrap;
-  max-width: 1200px;
-  margin: 0 auto;
 }
 
 .budget-bar__stat {
@@ -83,7 +87,9 @@
 
 .link-input {
   flex: 1;
+  min-width: 0;
   padding: 14px 18px;
+  text-indent: 8px;
   border: 1px solid var(--color-border);
   border-radius: 0;
   background: var(--color-card);
@@ -173,11 +179,11 @@
 .category-tabs {
   display: flex;
   gap: 8px;
-  padding: 24px 24px 0;
+  padding: 24px 0 0;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
-  max-width: 1200px;
+  max-width: calc(1200px - 48px);
   margin: 0 auto;
 }
 
@@ -216,9 +222,9 @@
 
 /* ===== Items Section ===== */
 .items-section {
-  max-width: 1200px;
+  max-width: calc(1200px - 48px);
   margin: 0 auto;
-  padding: 24px 24px;
+  padding: 24px 0;
 }
 
 .items-section__title {
@@ -238,9 +244,9 @@
 
 /* ===== Extras Divider ===== */
 .extras-divider {
-  max-width: 1200px;
+  max-width: calc(1200px - 48px);
   margin: 8px auto 0;
-  padding: 0 24px;
+  padding: 0;
   border: none;
   border-top: 1px solid var(--color-border);
 }
@@ -456,13 +462,9 @@
 
 /* My Budget Bar */
 .my-budget-bar {
-  margin: 0 auto;
-  max-width: 1200px;
   padding: 12px 24px;
   background: var(--color-light-pink);
   border: 1px solid var(--color-border);
-  border-radius: 0;
-  margin-top: 8px;
 }
 .my-budget-bar__label {
   font-family: var(--font-heading);

@@ -6,6 +6,8 @@
   src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/PFStardust.woff') format('woff');
   font-weight: normal;
   font-display: swap;
+  ascent-override: 80%;
+  descent-override: 20%;
 }
 
 /* ===== CSS Custom Properties ===== */

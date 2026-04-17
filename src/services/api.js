@@ -78,6 +78,15 @@ export const updateSettings = (data) =>
 export const searchProducts = (keyword) =>
   request('/scrape', { method: 'POST', body: JSON.stringify({ keyword }) });
 
+// Members
+export const fetchMembers = () => request('/members');
+export const addMember = (name) =>
+  request('/members', { method: 'POST', body: JSON.stringify({ name }) });
+export const updateMember = (id, name) =>
+  request(`/members/${id}`, { method: 'PATCH', body: JSON.stringify({ name }) });
+export const deleteMember = (id) =>
+  request(`/members/${id}`, { method: 'DELETE' });
+
 // Participations
 export const fetchParticipations = (roundId) =>
   request(`/participations/${roundId}`);

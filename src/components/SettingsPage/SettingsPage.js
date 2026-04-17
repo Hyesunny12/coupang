@@ -12,6 +12,10 @@ import {
   deleteCategory,
   searchProducts,
   fetchCurrentRound,
+  fetchMembers,
+  addMember,
+  updateMember,
+  deleteMember,
 } from '../../services/api';
 import Header from '../common/Header';
 import './SettingsPage.css';
@@ -23,6 +27,10 @@ export default function SettingsPage() {
   const [newCategory, setNewCategory] = useState('');
   const [editingCat, setEditingCat] = useState(null);
   const [editCatName, setEditCatName] = useState('');
+  const [members, setMembers] = useState([]);
+  const [newMemberName, setNewMemberName] = useState('');
+  const [editingMember, setEditingMember] = useState(null);
+  const [editMemberName, setEditMemberName] = useState('');
   const [loading, setLoading] = useState(true);
   const [toast, setToast] = useState(null);
 
@@ -44,13 +52,15 @@ export default function SettingsPage() {
 
   const loadData = useCallback(async () => {
     try {
-      const [s, d, c] = await Promise.all([
+      const [s, d, c, m] = await Promise.all([
         fetchSettings(),
         fetchDefaults(),
         fetchCategories(),
+        fetchMembers(),
       ]);
       setDefaults(d);
       setCategories(c);
+      setMembers(m);
       setMemberCount(s?.total_members || 1);
     } catch {
       showToast('데이터를 불러오지 못했어요', 'error');
@@ -151,6 +161,49 @@ export default function SettingsPage() {
     }
   };
 
+  /* ---- 멤버 관리 ---- */
+  const handleAddMember = async () => {
+    const name = newMemberName.trim();
+    if (!name) return;
+    try {
+      await addMember(name);
+      setNewMemberName('');
+      await loadData();
+      showToast('멤버 추가 완료!');
+    } catch (e) {
+      showToast(e.message, 'error');
+    }
+  };
+
+  const handleDeleteMember = async (id) => {
+    if (!window.confirm('이 멤버를 삭제할까요?')) return;
+    try {
+      await deleteMember(id);
+      await loadData();
+      showToast('삭제 완료');
+    } catch (e) {
+      showToast('삭제 실패: ' + e.message, 'error');
+    }
+  };
+
+  const handleStartEditMember = (member) => {
+    setEditingMember(member.id);
+    setEditMemberName(member.name);
+  };
+
+  const handleSaveMember = async (id) => {
+    const name = editMemberName.trim();
+    if (!name) return;
+    try {
+      await updateMember(id, name);
+      setEditingMember(null);
+      await loadData();
+      showToast('수정 완료!');
+    } catch (e) {
+      showToast(e.message, 'error');
+    }
+  };
+
   /* ---- 카테고리 ---- */
   const handleAddCategory = async () => {
     const name = newCategory.trim();
@@ -233,6 +286,54 @@ export default function SettingsPage() {
           <button className="settings-section__save-btn" onClick={handleSaveMemberCount}>
             인원 설정 저장
           </button>
+        </div>
+
+        {/* ===== 멤버 관리 ===== */}
+        <div className="settings-section">
+          <h2 className="settings-section__title">멤버 관리</h2>
+          <p className="default-items__note">
+            등록된 멤버는 진입 화면에 버튼으로 표시돼요.
+          </p>
+          <div className="settings-link-wrap">
+            <input
+              className="settings-link-input"
+              type="text"
+              placeholder="새 멤버 이름"
+              value={newMemberName}
+              onChange={(e) => setNewMemberName(e.target.value)}
+              onKeyDown={(e) => e.key === 'Enter' && handleAddMember()}
+            />
+            <button
+              className="settings-add-btn"
+              onClick={handleAddMember}
+              disabled={!newMemberName.trim()}
+            >
+              추가
+            </button>
+          </div>
+          {members.map((m) => (
+            <div key={m.id} className="category-row">
+              {editingMember === m.id ? (
+                <>
+                  <input
+                    className="category-row__edit-input"
+                    value={editMemberName}
+                    onChange={(e) => setEditMemberName(e.target.value)}
+                    onKeyDown={(e) => e.key === 'Enter' && handleSaveMember(m.id)}
+                    autoFocus
+                  />
+                  <button className="category-row__btn" onClick={() => handleSaveMember(m.id)}>저장</button>
+                  <button className="category-row__btn" onClick={() => setEditingMember(null)}>취소</button>
+                </>
+              ) : (
+                <>
+                  <span className="category-row__name">{m.name}</span>
+                  <button className="category-row__btn" onClick={() => handleStartEditMember(m)}>수정</button>
+                  <button className="category-row__btn category-row__btn--delete" onClick={() => handleDeleteMember(m.id)}>삭제</button>
+                </>
+              )}
+            </div>
+          ))}
         </div>
 
         {/* ===== 고정 간식 관리 ===== */}

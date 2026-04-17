@@ -69,6 +69,12 @@ db.exec(`
     order_count INTEGER NOT NULL DEFAULT 1
   );
 
+  CREATE TABLE IF NOT EXISTS members (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL UNIQUE,
+    created_at TEXT NOT NULL DEFAULT (datetime('now', 'localtime'))
+  );
+
   -- 인덱스
   CREATE INDEX IF NOT EXISTS idx_items_round ON items(round_id);
   CREATE INDEX IF NOT EXISTS idx_items_registered_by ON items(registered_by);

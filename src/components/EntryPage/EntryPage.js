@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useUser } from '../../contexts/UserContext';
-import { fetchCurrentRound, fetchParticipations } from '../../services/api';
+import { fetchMembers, addMember } from '../../services/api';
 import './EntryPage.css';
 
 const MARQUEE_TEXT =
@@ -9,21 +9,15 @@ const MARQUEE_TEXT =
 
 export default function EntryPage() {
   const [customName, setCustomName] = useState('');
-  const [knownNames, setKnownNames] = useState([]);
+  const [members, setMembers] = useState([]);
+  const [error, setError] = useState('');
   const { login } = useUser();
   const navigate = useNavigate();
 
   useEffect(() => {
-    // Try to load existing participant names from current round
-    fetchCurrentRound()
-      .then((round) => fetchParticipations(round.id))
-      .then((participations) => {
-        const names = [...new Set(participations.map((p) => p.user_name))];
-        setKnownNames(names);
-      })
-      .catch(() => {
-        // No current round or API down -- that's fine
-      });
+    fetchMembers()
+      .then((data) => setMembers(data))
+      .catch(() => {});
   }, []);
 
   const handleSelect = (name, admin = false) => {
@@ -31,10 +25,24 @@ export default function EntryPage() {
     navigate(admin ? '/admin/order' : '/order');
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const name = customName.trim();
     if (!name) return;
+    setError('');
+
+    // 이미 등록된 이름인지 확인
+    const exists = members.some((m) => m.name === name);
+    if (!exists) {
+      try {
+        await addMember(name);
+      } catch (err) {
+        if (err.message.includes('이미 등록된')) {
+          setError('이미 등록된 이름이에요!');
+          return;
+        }
+      }
+    }
     handleSelect(name);
   };
 
@@ -45,40 +53,28 @@ export default function EntryPage() {
         <span className="entry-marquee__inner">{MARQUEE_TEXT}</span>
       </div>
 
-      {/* Side hamster decorations */}
-      <img
-        src="/images/hamsters/hamster-pineapple.png"
-        alt=""
-        className="entry-deco entry-deco--left"
-      />
-      <img
-        src="/images/hamsters/hamster-pineapple.png"
-        alt=""
-        className="entry-deco entry-deco--right"
-      />
+      {/* Hamster decorations */}
+      <img src="/images/hamsters/hamster-pineapple.png" alt="" className="entry-deco entry-deco--left-top" />
+      <img src="/images/hamsters/hamster-chips.png" alt="" className="entry-deco entry-deco--left-bottom" />
+      <img src="/images/hamsters/hamster-strawberry.png" alt="" className="entry-deco entry-deco--right-top" />
+      <img src="/images/hamsters/hamster-ramen.png" alt="" className="entry-deco entry-deco--right-bottom" />
+      <img src="/images/hamsters/hamster-hashbrown.png" alt="" className="entry-deco entry-deco--center-bottom" />
 
       <div className="entry-content">
-        {/* Logo */}
-        <img
-          src="/images/hamsters/logo.png"
-          alt="냠냠타임 로고"
-          className="entry-logo"
-        />
-
-        {/* Title */}
+        {/* Title — 로고 없이 텍스트만 */}
         <h1 className="entry-title">냠냠타임</h1>
         <p className="entry-subtitle">Yum Yum Time! {'\u{1F439}'}</p>
 
-        {/* Known Names */}
-        {knownNames.length > 0 && (
+        {/* Registered Members */}
+        {members.length > 0 && (
           <div className="entry-names">
-            {knownNames.map((name) => (
+            {members.map((m) => (
               <button
-                key={name}
+                key={m.id}
                 className="entry-name-btn"
-                onClick={() => handleSelect(name)}
+                onClick={() => handleSelect(m.name)}
               >
-                {name}
+                {m.name}
               </button>
             ))}
           </div>
@@ -115,6 +111,7 @@ export default function EntryPage() {
             입장
           </button>
         </form>
+        {error && <p className="entry-error">{error}</p>}
       </div>
     </div>
   );

@@ -29,6 +29,7 @@ app.use('/api/categories', require('./routes/categories'));
 app.use('/api/defaults', require('./routes/defaults'));
 app.use('/api/settings', require('./routes/settings'));
 app.use('/api/participations', require('./routes/participations'));
+app.use('/api/members', require('./routes/members'));
 
 // React 빌드 정적 파일 서빙
 const buildPath = path.join(__dirname, '..', 'build');

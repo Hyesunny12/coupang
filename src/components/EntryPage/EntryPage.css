@@ -5,6 +5,7 @@
   overflow: hidden;
   white-space: nowrap;
   position: relative;
+  width: 100vw;
 }
 
 .entry-marquee__inner {
@@ -50,37 +51,59 @@
 /* ===== Hamster Decorations ===== */
 .entry-deco {
   position: fixed;
-  width: 150px;
-  opacity: 0.18;
+  opacity: 0.15;
   pointer-events: none;
   z-index: 0;
+  animation: deco-float 4s ease-in-out infinite;
 }
 
-.entry-deco--left {
-  left: 24px;
-  top: 50%;
-  transform: translateY(-50%) rotate(-5deg) scaleX(-1);
-}
-
-.entry-deco--right {
-  right: 24px;
-  top: 50%;
-  transform: translateY(-50%) rotate(5deg);
-}
-
-/* ===== Logo & Title ===== */
-.entry-logo {
+.entry-deco--left-top {
   width: 140px;
-  height: 140px;
-  margin-bottom: 20px;
-  animation: logo-bounce 2.5s ease-in-out infinite;
+  left: 30px;
+  top: 15%;
+  transform: rotate(-8deg) scaleX(-1);
+  animation-delay: 0s;
 }
 
-@keyframes logo-bounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
+.entry-deco--left-bottom {
+  width: 120px;
+  left: 50px;
+  bottom: 10%;
+  transform: rotate(5deg);
+  animation-delay: 1s;
 }
 
+.entry-deco--right-top {
+  width: 130px;
+  right: 30px;
+  top: 12%;
+  transform: rotate(10deg);
+  animation-delay: 0.5s;
+}
+
+.entry-deco--right-bottom {
+  width: 110px;
+  right: 60px;
+  bottom: 15%;
+  transform: rotate(-6deg) scaleX(-1);
+  animation-delay: 1.5s;
+}
+
+.entry-deco--center-bottom {
+  width: 100px;
+  left: 50%;
+  bottom: 3%;
+  transform: translateX(-50%);
+  opacity: 0.1;
+  animation-delay: 2s;
+}
+
+@keyframes deco-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -8px; }
+}
+
+/* ===== Title ===== */
 .entry-title {
   font-family: var(--font-heading);
   font-size: 2.8rem;
@@ -167,16 +190,21 @@
   display: flex;
   gap: 10px;
   width: 100%;
+  max-width: 100%;
   margin-bottom: 20px;
+  align-self: stretch;
 }
 
 .entry-input {
   flex: 1;
+  min-width: 0;
   padding: 14px 20px;
+  text-indent: 8px;
   border: 1px solid var(--color-border);
   border-radius: 0;
   background: var(--color-card);
   font-size: 14px;
+  line-height: 1.5;
   outline: none;
   transition: border-color 0.2s;
   color: var(--color-dark);
@@ -191,6 +219,7 @@
 }
 
 .entry-submit-btn {
+  flex-shrink: 0;
   padding: 14px 28px;
   border-radius: var(--radius-btn);
   border: none;
@@ -212,6 +241,14 @@
   opacity: 0.4;
   cursor: not-allowed;
   transform: none;
+}
+
+/* ===== Error Message ===== */
+.entry-error {
+  color: var(--color-error);
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: -10px;
 }
 
 /* ===== Responsive ===== */

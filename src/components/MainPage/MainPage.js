@@ -222,32 +222,32 @@ export default function MainPage() {
     <div className="main-page">
       <Header />
 
-      {/* Budget Bar — 전체 */}
-      <div className="budget-bar">
-        <div className="budget-bar__stat">
-          <span className="budget-bar__label">총 예산</span>
-          <span className="budget-bar__value">{formatWon(totalBudget)}</span>
-        </div>
-        <div className="budget-bar__stat">
-          <span className="budget-bar__label">사용</span>
-          <span className={`budget-bar__value ${isOver ? 'budget-bar__value--over' : ''}`}>{formatWon(usedBudget)}</span>
-        </div>
-        <div className="budget-bar__stat">
-          <span className="budget-bar__label">잔여</span>
-          <span className={`budget-bar__value ${isOver ? 'budget-bar__value--over' : ''}`}>{formatWon(remaining)}</span>
-        </div>
-        <div className="budget-bar__progress-wrap">
-          <div className="budget-bar__progress">
-            <div
-              className={`budget-bar__progress-fill ${isOver ? 'budget-bar__progress-fill--over' : ''}`}
-              style={{ width: `${progressPct}%` }}
-            />
+      {/* Budget Bars — sticky wrapper */}
+      <div className="budget-sticky-wrap">
+        <div className="budget-bar">
+          <div className="budget-bar__stat">
+            <span className="budget-bar__label">총 예산</span>
+            <span className="budget-bar__value">{formatWon(totalBudget)}</span>
+          </div>
+          <div className="budget-bar__stat">
+            <span className="budget-bar__label">사용</span>
+            <span className={`budget-bar__value ${isOver ? 'budget-bar__value--over' : ''}`}>{formatWon(usedBudget)}</span>
+          </div>
+          <div className="budget-bar__stat">
+            <span className="budget-bar__label">잔여</span>
+            <span className={`budget-bar__value ${isOver ? 'budget-bar__value--over' : ''}`}>{formatWon(remaining)}</span>
+          </div>
+          <div className="budget-bar__progress-wrap">
+            <div className="budget-bar__progress">
+              <div
+                className={`budget-bar__progress-fill ${isOver ? 'budget-bar__progress-fill--over' : ''}`}
+                style={{ width: `${progressPct}%` }}
+              />
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* My Budget Bar — 내 예산 */}
-      <div className="my-budget-bar">
+        <div className="my-budget-bar">
         <span className="my-budget-bar__label">{userName}님의 몫</span>
         <div className="my-budget-bar__stats">
           <span className="my-budget-bar__stat">한도 <strong>{formatWon(myBudget)}</strong></span>
@@ -257,6 +257,7 @@ export default function MainPage() {
           </span>
         </div>
         {myOver && <span className="my-budget-bar__warn">몫을 초과했어요! 초과분은 추가 항목으로 들어가요.</span>}
+        </div>
       </div>
 
       {/* Search Input */}
